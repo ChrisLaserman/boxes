@@ -22,10 +22,13 @@ class LaserCalibration(Boxes):
     description = """Everything on this sheet is drawn at its nominal size with
 no burn correction, whatever burn is set to.
 
-**Kerf coupon:** a square hole of known size. Measure the square that drops
-out and the hole it leaves with calipers. The square shrinks and the hole
-grows by one kerf, so kerf = (hole - square) / 2 and the burn setting to use
-is half of that.
+**Kerf test:** a row of numbered squares filling a rectangular window.
+Neighbouring squares share one cut line. After cutting, keep the squares in
+order and the right way up, push them all to the left end of the window and
+measure the gap at the right end. A row of n squares takes n + 1 cuts (one
+between each pair of neighbours and one at each end), so
+kerf = gap / (n + 1) and the burn setting to use is half of that. Measuring
+one wide gap spreads the measuring error over all the cuts.
 
 **Thickness gauge:** a comb of notches labelled with their drawn width.
 Slide a scrap of your sheet into them and note the label of the tightest
@@ -39,9 +42,14 @@ machine_profile.yaml.
 
     def __init__(self) -> None:
         Boxes.__init__(self)
+        # The reference rectangle would only be one more piece to cut
+        self.argparser.set_defaults(reference=0)
         self.argparser.add_argument(
-            "--square", action="store", type=float, default=40.0,
-            help="size of the kerf coupon square in mm")
+            "--squares", action="store", type=int, default=10,
+            help="number of squares in the kerf test")
+        self.argparser.add_argument(
+            "--square", action="store", type=float, default=20.0,
+            help="size of the kerf test squares in mm")
         self.argparser.add_argument(
             "--gauge_min", action="store", type=float, default=2.4,
             help="narrowest notch of the thickness gauge in mm")
@@ -77,23 +85,44 @@ machine_profile.yaml.
 
         self.move(l, h, move)
 
-    def coupon(self, move=None):
+    @restore
+    @holeCol
+    def dividers(self, x, y):
+        """Cut lines shared by neighbouring squares"""
         s = self.square
-        f = s + 20
+        self.moveTo(x, y, 90)
+        for i in range(1, self.squares):
+            self.moveTo(0, -s)
+            self.edge(s)
+            self.moveTo(-s, 0)
 
-        if self.move(f, f, move, True):
+    def kerfTest(self, move=None):
+        n, s = self.squares, self.square
+        margin = 10.0
+        l, h = n * s + 2 * margin, s + 2 * margin + 5
+
+        if self.move(l, h, move, True):
             return
 
         font = {"fontsize": 3, "align": "center", "color": Color.ETCHING}
-        self.text(f"kerf coupon {s:.1f} mm", f / 2, 4, **font)
-        self.text("measure square and hole", f / 2, f - 7, **font)
-        self.rectangularHole(f / 2, f / 2, s, s)
+        self.text(f"Push squares left, measure gap at right. Kerf = gap / {n + 1}",
+                  l / 2, 5, **font)
+        y = margin + 5
+        for i in range(n):
+            self.text(str(i + 1), margin + (i + 0.5) * s, y + s / 2 - 2.5,
+                      **{**font, "fontsize": 5})
+        # The dividers are on the inner cut layer, so they are cut while the
+        # squares are still held by the window, which is an outer cut.
+        self.dividers(margin, y)
+        self.rectangularHole(l / 2, y + s / 2, n * s, s, color=Color.OUTER_CUT)
         self.moveTo(0, 0)
-        self.polyline(f, 90, f, 90, f, 90, f, 90)
+        self.polyline(l, 90, h, 90, l, 90, h, 90)
 
-        self.move(f, f, move)
+        self.move(l, h, move)
 
     def render(self):
+        if self.squares < 1:
+            raise ValueError("The kerf test needs at least one square")
         self.burn = 0.0
-        self.coupon(move="right")
-        self.gauge(move="right")
+        self.kerfTest(move="up")
+        self.gauge(move="up")
