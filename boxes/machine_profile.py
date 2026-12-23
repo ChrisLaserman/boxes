@@ -54,7 +54,7 @@ def load() -> dict[str, Any]:
     p = Path(path) if path else DEFAULT_PATH
     if not p.is_file():
         return {}
-    with open(p) as f:
+    with p.open() as f:
         return yaml.safe_load(f) or {}
 
 

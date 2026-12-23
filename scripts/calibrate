@@ -17,12 +17,10 @@ import sys
 from pathlib import Path
 
 try:
-    import boxes
+    from boxes import machine_profile
 except ImportError:
     sys.path.append(str(Path(__file__).resolve().parent.parent))
-    import boxes
-
-from boxes import machine_profile
+    from boxes import machine_profile
 
 
 def main() -> None:
