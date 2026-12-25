@@ -6,12 +6,17 @@
 
 # Argument defaults for every generator. Command line and web form still win.
 defaults:
-  # 1/8" plywood, effective thickness. Placeholder until calibrated:
+  # 1/8" plywood, 0.12 in by caliper. To be confirmed with the notch gauge:
   # cut LaserCalibration, then run scripts/calibrate.
-  thickness: 3.0
-  # Burn correction in mm (half the kerf). Placeholder until calibrated.
-  burn: 0.1
+  thickness: 3.048
+  # Burn correction in mm (half the kerf). Placeholder until calibrated,
+  # from an unmeasured kerf estimate of 0.15 mm.
+  burn: 0.075
   format: lbrn2
+
+# Engrave on the red layer. Only affects .lbrn2: in SVG output etching is still
+# green, and red is what boxes uses for notes that are not meant to be engraved.
+etch_layer: 2
 
 # LightBurn layer settings written into .lbrn2 files, keyed by layer index.
 # speed in mm/s, power in percent. These are starting points only: confirm
@@ -27,7 +32,7 @@ layers:
     maxPower: 65
     minPower: 20
     numPasses: 1
-  3:  # Etch (green), labels and markings
+  2:  # Etch (red), labels and markings
     speed: 150
     maxPower: 18
     minPower: 10

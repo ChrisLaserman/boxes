@@ -30,6 +30,9 @@ The profile can set:
   wins.
 * ``layers``: LightBurn cut settings (speed in mm/s, power in percent,
   passes) written into .lbrn2 output, keyed by LightBurn layer index.
+* ``etch_layer``: LightBurn layer index that etching goes to in .lbrn2 output
+  (default 3, green). Annotations stay on the T1 tool layer, which LightBurn
+  never sends to the laser.
 """
 
 from __future__ import annotations
@@ -51,7 +54,7 @@ def load() -> dict[str, Any]:
     p = Path(path) if path else DEFAULT_PATH
     if not p.is_file():
         return {}
-    with open(p) as f:
+    with p.open() as f:
         return yaml.safe_load(f) or {}
 
 
@@ -64,3 +67,8 @@ def apply_defaults(argparser: argparse.ArgumentParser) -> None:
 def layer_settings(index: int) -> dict[str, Any]:
     """LightBurn cut settings for the layer with the given color index"""
     return (load().get("layers") or {}).get(index) or {}
+
+
+def etch_layer() -> int:
+    """LightBurn layer index used for etching"""
+    return load().get("etch_layer", 3)
