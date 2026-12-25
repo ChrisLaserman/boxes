@@ -6,9 +6,9 @@
 
 # Argument defaults for every generator. Command line and web form still win.
 defaults:
-  # 1/8" plywood, effective thickness. Placeholder until calibrated:
+  # 1/8" plywood, 0.12 in by caliper. To be confirmed with the notch gauge:
   # cut LaserCalibration, then run scripts/calibrate.
-  thickness: 3.0
+  thickness: 3.048
   # Burn correction in mm (half the kerf). Placeholder until calibrated,
   # from an unmeasured kerf estimate of 0.15 mm.
   burn: 0.075

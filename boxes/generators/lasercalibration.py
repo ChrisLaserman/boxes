@@ -13,6 +13,8 @@
 #   You should have received a copy of the GNU General Public License
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+import math
+
 from boxes import *
 
 
@@ -59,10 +61,15 @@ machine_profile.yaml.
         self.argparser.add_argument(
             "--gauge_step", action="store", type=float, default=0.05,
             help="width increase between notches in mm")
+        self.argparser.add_argument(
+            "--gauge_rows", action="store", type=int, default=1,
+            help="number of pieces to split the thickness gauge into")
 
-    def gauge(self, move=None):
+    def gaugeWidths(self):
         n = int(round((self.gauge_max - self.gauge_min) / self.gauge_step)) + 1
-        widths = [self.gauge_min + i * self.gauge_step for i in range(n)]
+        return [self.gauge_min + i * self.gauge_step for i in range(n)]
+
+    def gauge(self, widths, move=None):
         gap, depth, h = 6.0, 12.0, 25.0
         l = gap + sum(w + gap for w in widths)
 
@@ -123,6 +130,11 @@ machine_profile.yaml.
     def render(self):
         if self.squares < 1:
             raise ValueError("The kerf test needs at least one square")
+        if self.gauge_rows < 1:
+            raise ValueError("The thickness gauge needs at least one row")
         self.burn = 0.0
         self.kerfTest(move="up")
-        self.gauge(move="up")
+        widths = self.gaugeWidths()
+        per_row = math.ceil(len(widths) / self.gauge_rows)
+        for i in range(0, len(widths), per_row):
+            self.gauge(widths[i:i + per_row], move="up")

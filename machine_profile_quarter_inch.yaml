@@ -1,0 +1,45 @@
+# Machine profile for Boss LS-1420, 70 W CO2, Ruida controller, LightBurn.
+# Cutting area per Boss spec sheet: 19.75" x 13.75" (501 x 349 mm).
+#
+# Variant of machine_profile.yaml for 1/4" plywood. To use it, set
+# BOXES_PROFILE=machine_profile_quarter_inch.yaml, and pass
+# --profile machine_profile_quarter_inch.yaml to scripts/calibrate.
+
+# Argument defaults for every generator. Command line and web form still win.
+defaults:
+  # 1/4" plywood, nominal thickness. Placeholder until calibrated:
+  # cut LaserCalibration, then run scripts/calibrate.
+  thickness: 6.35
+  # Burn correction in mm (half the kerf). Placeholder until calibrated,
+  # from an unmeasured kerf estimate of 0.15 mm.
+  burn: 0.075
+  format: lbrn2
+
+# Engrave on the red layer. Only affects .lbrn2: in SVG output etching is still
+# green, and red is what boxes uses for notes that are not meant to be engraved.
+etch_layer: 2
+
+# LightBurn layer settings written into .lbrn2 files, keyed by layer index.
+# speed in mm/s, power in percent. These are starting points only: confirm
+# them with a LightBurn material test on your plywood before relying on them.
+layers:
+  0:  # Outer Cut (black)
+    speed: 10
+    maxPower: 70
+    minPower: 20
+    numPasses: 1
+  1:  # Inner Cut (blue)
+    speed: 10
+    maxPower: 70
+    minPower: 20
+    numPasses: 1
+  2:  # Etch (red), labels and markings
+    speed: 150
+    maxPower: 18
+    minPower: 10
+    numPasses: 1
+  6:  # Deep Etch (cyan)
+    speed: 80
+    maxPower: 30
+    minPower: 15
+    numPasses: 1
