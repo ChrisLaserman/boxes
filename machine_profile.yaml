@@ -21,7 +21,7 @@ etch_layer: 2
 # LightBurn layer settings written into .lbrn2 files, keyed by layer index.
 # speed in mm/s, power in percent. The two cut layers and the etch layer use
 # what the 1/8" calibration sheet was made with on 2026-12-27, so burn and
-# thickness above belong to them. minPower and deep etch are untested.
+# thickness above belong to them. Etch minPower and deep etch are untested.
 layers:
   0:  # Outer Cut (black)
     speed: 60
