@@ -6,30 +6,36 @@
 
 # Argument defaults for every generator. Command line and web form still win.
 defaults:
-  # 1/8" plywood, effective thickness. Placeholder until calibrated:
-  # cut LaserCalibration, then run scripts/calibrate.
-  thickness: 3.0
-  # Burn correction in mm (half the kerf). Placeholder until calibrated.
-  burn: 0.1
+  # 1/8" plywood, measured 2026-12-27 with LaserCalibration: the tightest
+  # notch that fits is labelled 2.75, plus one kerf of 0.214 mm.
+  thickness: 2.96
+  # Burn correction in mm (half the kerf). Measured 2026-12-27 with
+  # LaserCalibration: 2.35 mm gap / 11 cuts = 0.214 mm kerf.
+  burn: 0.107
   format: lbrn2
 
+# Engrave on the red layer. Only affects .lbrn2: in SVG output etching is still
+# green, and red is what boxes uses for notes that are not meant to be engraved.
+etch_layer: 2
+
 # LightBurn layer settings written into .lbrn2 files, keyed by layer index.
-# speed in mm/s, power in percent. These are starting points only: confirm
-# them with a LightBurn material test on your plywood before relying on them.
+# speed in mm/s, power in percent. The two cut layers and the etch layer use
+# what the 1/8" calibration sheet was made with on 2026-12-27, so burn and
+# thickness above belong to them. Etch minPower and deep etch are untested.
 layers:
   0:  # Outer Cut (black)
-    speed: 20
-    maxPower: 65
+    speed: 60
+    maxPower: 98
     minPower: 20
     numPasses: 1
   1:  # Inner Cut (blue)
-    speed: 20
-    maxPower: 65
+    speed: 60
+    maxPower: 98
     minPower: 20
     numPasses: 1
-  3:  # Etch (green), labels and markings
-    speed: 150
-    maxPower: 18
+  2:  # Etch (red), labels and markings
+    speed: 200
+    maxPower: 30
     minPower: 10
     numPasses: 1
   6:  # Deep Etch (cyan)

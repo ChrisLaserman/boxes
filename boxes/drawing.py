@@ -785,6 +785,9 @@ class LBRN2Surface(Surface):
         w = extents.width * self.scale
         h = extents.height * self.scale
 
+        etch_layer = machine_profile.etch_layer()
+        lbrn2_colors = [etch_layer if c == 3 else c for c in self.lbrn2_colors]
+
         svg = ET.Element('LightBurnProject', AppVersion="1.0.06", FormatVersion="1", MaterialHeight="0", MirrorX="False", MirrorY="False")
         svg.text = "\n"
         num = 0
@@ -794,7 +797,7 @@ class LBRN2Surface(Surface):
         if self.dbg: print ("8", num)
 
         cs = ET.SubElement(svg, "CutSetting", Type="Cut")
-        index    = ET.SubElement(cs, "index",    Value="3")         # green layer (ETCHING)
+        index    = ET.SubElement(cs, "index",    Value=str(etch_layer))  # green layer (ETCHING) unless the machine profile moves it
         name     = ET.SubElement(cs, "name",     Value="Etch")
         priority = ET.SubElement(cs, "priority", Value="0")         # is cut first
 
@@ -850,7 +853,7 @@ class LBRN2Surface(Surface):
             children.tail = "\n"
 
             for j, path in enumerate(part.pathes):
-                myColor = self.lbrn2_colors[4*int(path.params["rgb"].as_float_tuple()[0])+2*int(path.params["rgb"].as_float_tuple()[1])+int(path.params["rgb"].as_float_tuple()[2])]
+                myColor = lbrn2_colors[4*int(path.params["rgb"].as_float_tuple()[0])+2*int(path.params["rgb"].as_float_tuple()[1])+int(path.params["rgb"].as_float_tuple()[2])]
 
                 p = []
                 x, y = 0, 0
@@ -946,7 +949,7 @@ class LBRN2Surface(Surface):
                             f = self.fonts[font]
                         else:
                             f = params.get('font', 'Arial')
-                        fontColor = self.lbrn2_colors[4*int(params["rgb"].as_float_tuple()[0])+2*int(params["rgb"].as_float_tuple()[1])+int(params["rgb"].as_float_tuple()[2])]
+                        fontColor = lbrn2_colors[4*int(params["rgb"].as_float_tuple()[0])+2*int(params["rgb"].as_float_tuple()[1])+int(params["rgb"].as_float_tuple()[2])]
 
                         #alignment can be left|middle|end
                         if params.get('align', 'left')=='middle':
