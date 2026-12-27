@@ -6,9 +6,9 @@
 
 # Argument defaults for every generator. Command line and web form still win.
 defaults:
-  # 1/8" plywood, 0.12 in by caliper. To be confirmed with the notch gauge:
-  # cut LaserCalibration, then run scripts/calibrate.
-  thickness: 3.048
+  # 1/8" plywood, measured 2026-12-27 with LaserCalibration: the tightest
+  # notch that fits is labelled 2.75, plus one kerf of 0.214 mm.
+  thickness: 2.96
   # Burn correction in mm (half the kerf). Measured 2026-12-27 with
   # LaserCalibration: 2.35 mm gap / 11 cuts = 0.214 mm kerf.
   burn: 0.107
