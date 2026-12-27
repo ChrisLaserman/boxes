@@ -19,9 +19,9 @@ defaults:
 etch_layer: 2
 
 # LightBurn layer settings written into .lbrn2 files, keyed by layer index.
-# speed in mm/s, power in percent. The two cut layers use what the 1/8"
-# calibration sheet was cut with on 2026-12-27, so burn and thickness above
-# belong to them. minPower and the etch layers are untested starting points.
+# speed in mm/s, power in percent. The two cut layers and the etch layer use
+# what the 1/8" calibration sheet was made with on 2026-12-27, so burn and
+# thickness above belong to them. minPower and deep etch are untested.
 layers:
   0:  # Outer Cut (black)
     speed: 60
@@ -34,8 +34,8 @@ layers:
     minPower: 20
     numPasses: 1
   2:  # Etch (red), labels and markings
-    speed: 150
-    maxPower: 18
+    speed: 200
+    maxPower: 30
     minPower: 10
     numPasses: 1
   6:  # Deep Etch (cyan)
