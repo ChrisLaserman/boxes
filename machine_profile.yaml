@@ -9,9 +9,9 @@ defaults:
   # 1/8" plywood, 0.12 in by caliper. To be confirmed with the notch gauge:
   # cut LaserCalibration, then run scripts/calibrate.
   thickness: 3.048
-  # Burn correction in mm (half the kerf). Placeholder until calibrated,
-  # from an unmeasured kerf estimate of 0.15 mm.
-  burn: 0.075
+  # Burn correction in mm (half the kerf). Measured 2026-12-27 with
+  # LaserCalibration: 2.35 mm gap / 11 cuts = 0.214 mm kerf.
+  burn: 0.107
   format: lbrn2
 
 # Engrave on the red layer. Only affects .lbrn2: in SVG output etching is still
