@@ -19,17 +19,18 @@ defaults:
 etch_layer: 2
 
 # LightBurn layer settings written into .lbrn2 files, keyed by layer index.
-# speed in mm/s, power in percent. These are starting points only: confirm
-# them with a LightBurn material test on your plywood before relying on them.
+# speed in mm/s, power in percent. The two cut layers use what the 1/8"
+# calibration sheet was cut with on 2026-12-27, so burn and thickness above
+# belong to them. minPower and the etch layers are untested starting points.
 layers:
   0:  # Outer Cut (black)
-    speed: 20
-    maxPower: 65
+    speed: 60
+    maxPower: 98
     minPower: 20
     numPasses: 1
   1:  # Inner Cut (blue)
-    speed: 20
-    maxPower: 65
+    speed: 60
+    maxPower: 98
     minPower: 20
     numPasses: 1
   2:  # Etch (red), labels and markings
